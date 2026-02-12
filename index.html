@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BOOPASH PANDI P | PCB Design Portfolio</title>
+
+  <style>
+    :root{
+      --bg:#071225;
+      --bg2:#0b1b34;
+      --card:#0f2446;
+      --card2:#112a52;
+      --text:#eaf2ff;
+      --muted:#b9c9e8;
+      --muted2:#93a9d6;
+      --accent:#2f7cff;
+      --accent2:#6aa7ff;
+      --line:rgba(255,255,255,.10);
+      --shadow: 0 18px 45px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background: radial-gradient(1200px 700px at 15% 10%, rgba(47,124,255,.20), transparent 55%),
+                  radial-gradient(900px 600px at 80% 35%, rgba(106,167,255,.18), transparent 55%),
+                  linear-gradient(180deg, var(--bg), #050b16 75%);
+      color:var(--text);
+    }
+
+    a{color:inherit; text-decoration:none}
+    .container{width:min(1100px, 92%); margin:0 auto}
+
+    /* NAV */
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(14px);
+      background: rgba(7,18,37,.65);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:18px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+      font-weight:800; letter-spacing:.5px;
+    }
+    .dot{
+      width:12px; height:12px; border-radius:50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 0 6px rgba(47,124,255,.10);
+    }
+    .nav-links{
+      display:flex; gap:18px; flex-wrap:wrap;
+      color:var(--muted);
+      font-weight:600;
+      font-size:14px;
+    }
+    .nav-links a{opacity:.9}
+    .nav-links a:hover{opacity:1; color:var(--text)}
+
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      padding:11px 14px;
+      border-radius: 14px;
+      border:1px solid rgba(47,124,255,.35);
+      background: linear-gradient(135deg, rgba(47,124,255,.20), rgba(106,167,255,.08));
+      color:var(--text);
+      font-weight:700;
+      box-shadow: 0 12px 30px rgba(0,0,0,.22);
+      transition: transform .15s ease, border-color .15s ease, background .15s ease;
+      white-space:nowrap;
+    }
+    .btn:hover{transform: translateY(-1px); border-color: rgba(106,167,255,.65)}
+    .btn.secondary{
+      background: rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.12);
+      color:var(--muted);
+      box-shadow:none;
+    }
+    .btn.secondary:hover{color:var(--text); border-color: rgba(255,255,255,.20)}
+
+    /* HERO */
+    .hero{
+      padding:56px 0 28px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    .hero-card{
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(15,36,70,.85), rgba(11,27,52,.70));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:26px;
+      overflow:hidden;
+      position:relative;
+    }
+    .glow{
+      position:absolute; inset:-120px -120px auto auto;
+      width:320px; height:320px;
+      background: radial-gradient(circle, rgba(47,124,255,.35), transparent 60%);
+      filter: blur(2px);
+      pointer-events:none;
+    }
+    .kicker{
+      color:var(--accent2);
+      font-weight:800;
+      letter-spacing: .8px;
+      font-size:13px;
+      text-transform: uppercase;
+    }
+    h1{
+      margin:10px 0 12px;
+      font-size: clamp(30px, 4vw, 46px);
+      line-height:1.08;
+      letter-spacing:.2px;
+    }
+    .subtitle{
+      color:var(--muted);
+      font-size:16px;
+      line-height:1.65;
+      max-width: 65ch;
+    }
+    .hero-actions{
+      margin-top:18px;
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .pill-row{
+      margin-top:18px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+    .pill{
+      padding:9px 12px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      color:var(--muted);
+      font-weight:700;
+      font-size:13px;
+    }
+
+    /* SIDE CARD */
+    .side-card{
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(17,42,82,.70), rgba(7,18,37,.55));
+      border-radius: var(--radius);
+      padding:22px;
+      box-shadow: var(--shadow);
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      gap:16px;
+    }
+
+    /* BIG IMAGE STYLE */
+    .profile{
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+    .profile-pic{
+      width:100%;
+      height:500px;  /* BIG IMAGE */
+      border-radius: 18px;
+      overflow:hidden;
+      border:1px solid rgba(106,167,255,.35);
+      background: rgba(255,255,255,.03);
+      box-shadow: 0 16px 40px rgba(0,0,0,.35);
+      position:relative;
+    }
+    .profile-pic img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    .profile-info h2{
+      margin:0;
+      font-size:18px;
+      letter-spacing:.2px;
+      font-weight:900;
+    }
+    .profile-info p{
+      margin:6px 0 0;
+      color:var(--muted);
+      font-weight:700;
+      font-size:13px;
+      line-height:1.35;
+    }
+
+    .side-title{
+      font-weight:900;
+      letter-spacing:.4px;
+      margin:0;
+      font-size:16px;
+    }
+    .contact-list{
+      display:grid;
+      gap:10px;
+      margin-top:10px;
+      color:var(--muted);
+      font-weight:650;
+      font-size:14px;
+    }
+    .contact-item{
+      padding:10px 12px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+    }
+    .contact-item span{color:var(--muted2); font-weight:800}
+
+    /* SECTION */
+    section{padding:26px 0}
+    .section-head{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:14px;
+    }
+    .section-title{
+      margin:0;
+      font-size:22px;
+      letter-spacing:.2px;
+    }
+    .section-note{
+      margin:0;
+      color:var(--muted);
+      font-weight:650;
+      font-size:14px;
+    }
+
+    /* GRID CARDS */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:14px;
+    }
+    .card{
+      grid-column: span 6;
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(15,36,70,.72), rgba(7,18,37,.40));
+      border-radius: var(--radius);
+      padding:18px;
+      box-shadow: 0 12px 35px rgba(0,0,0,.22);
+      overflow:hidden;
+      position:relative;
+    }
+    .card:hover{border-color: rgba(106,167,255,.35)}
+    .card h3{
+      margin:0 0 8px;
+      font-size:18px;
+      letter-spacing:.2px;
+    }
+    .card p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.6;
+      font-size:14px;
+    }
+    .meta{
+      margin-top:12px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+    .tag{
+      font-size:12px;
+      font-weight:800;
+      color:rgba(234,242,255,.92);
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid rgba(47,124,255,.22);
+      background: rgba(47,124,255,.10);
+    }
+
+    /* PROJECT IMAGE */
+    .proj-img{
+      margin-top:14px;
+      width:100%;
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.18);
+      overflow:hidden;
+    }
+    .proj-img img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+      display:block;
+    }
+
+    /* SKILLS */
+    .skill-card{grid-column: span 4}
+    .skill-title{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:10px;
+      margin-bottom:8px;
+    }
+    .skill-title strong{font-size:15px}
+    .skill-title span{
+      color:var(--muted2);
+      font-weight:900;
+      font-size:12px;
+      letter-spacing:.6px;
+      text-transform:uppercase;
+    }
+
+    /* TIMELINE */
+    .timeline{display:grid; gap:12px}
+    .t-item{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      padding:16px;
+      background: rgba(255,255,255,.03);
+    }
+    .t-item h4{margin:0 0 6px; font-size:16px}
+    .t-item p{margin:0; color:var(--muted); line-height:1.6; font-size:14px}
+    .t-item .small{margin-top:10px; color:var(--muted2); font-weight:750; font-size:13px}
+
+    /* FOOTER */
+    footer{
+      padding:30px 0 60px;
+      color:var(--muted);
+      text-align:center;
+      border-top: 1px solid var(--line);
+      margin-top:20px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 920px){
+      .hero-grid{grid-template-columns: 1fr}
+      .card{grid-column: span 12}
+      .skill-card{grid-column: span 6}
+      .profile-pic{height:320px;}
+    }
+    @media (max-width: 560px){
+      .skill-card{grid-column: span 12}
+      .nav-links{display:none}
+      .hero-card{padding:20px}
+      .side-card{padding:18px}
+      .proj-img img{height:200px}
+      .profile-pic{height:260px;}
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <div class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="dot"></div>
+        <div>BOOPASH PANDI P</div>
+      </div>
+
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#internships">Internships</a>
+        <a href="#education">Education</a>
+      </div>
+
+      <a class="btn" href="BOOPASH_PANDI_RESUME.pdf" download>
+        ⬇ Resume
+      </a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container hero-grid">
+
+      <div class="hero-card">
+        <div class="glow"></div>
+        <div class="kicker">PCB DESIGN • EMBEDDED • IOT</div>
+        <h1>PCB Design Portfolio</h1>
+        <p class="subtitle">
+          I’m <b>BOOPASH PANDI P</b>, an Electronics and Communication Engineering student with strong interest in
+          <b>PCB layout design</b> using <b>Altium Designer</b>, circuit testing, and embedded system development.
+          I enjoy building real-time electronics projects and improving reliability through clean layouts and practical implementation.
+        </p>
+
+        <div class="hero-actions">
+           <a class="btn" href="#projects">View Projects</a>
+
+            <a class="btn secondary" href="BOOPASH_PANDI_RESUME.pdf" download>Download Resume</a>
+        </div>
+
+
+        <div class="pill-row">
+          <div class="pill">Altium PCB Layout</div>
+          <div class="pill">PCB Testing</div>
+          <div class="pill">Arduino</div>
+          <div class="pill">Raspberry Pi</div>
+          <div class="pill">Embedded + IoT</div>
+          <div class="pill">Figma UI/UX</div>
+        </div>
+      </div>
+
+      <aside class="side-card" id="contact">
+
+        <div class="profile">
+          <div class="profile-pic">
+            <img src="boopash.jpeg" alt="BOOPASH PANDI P">
+          </div>
+
+          <div class="profile-info">
+            <h2>BOOPASH PANDI P</h2>
+            <p>PCB Design <br/>ECE • BIT</p>
+          </div>
+        </div>
+
+        <div>
+          <p class="side-title">Contact</p>
+          <div class="contact-list">
+            <div class="contact-item"><span>Email:</span> boopashpandi.ec22@bitsathy.ac.in</div>
+            <div class="contact-item"><span>Phone:</span> +91 8270693995</div>
+            <div class="contact-item"><span>Location:</span> Jadayampalayam, Mettupalayam (641301)</div>
+          </div>
+        </div>
+
+        <div>
+          <p class="side-title">Focus Areas</p>
+          <div class="contact-item">PCB Layout • Embedded • IoT • Testing</div>
+        </div>
+
+      </aside>
+
+    </div>
+  </header>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">Projects</h2>
+        <p class="section-note">Real-time electronics + embedded projects with PCB design focus</p>
+      </div>
+
+      <div class="grid">
+
+        <article class="card">
+          <h3>Smart Fire Fighting Robot (Arduino)</h3>
+          <p>
+            An autonomous fire-fighting robot that detects flame using sensors and moves toward the fire.
+            A microcontroller controls the motors and activates a water pump to extinguish the fire.
+            Designed to reduce human risk and improve response time in hazardous environments.
+          </p>
+          <div class="meta">
+            <span class="tag">Arduino</span>
+            <span class="tag">Flame Sensor</span>
+            <span class="tag">Motor Control</span>
+            <span class="tag">Automation</span>
+          </div>
+          <div class="proj-img">
+            <img src="project-fire-robot.jpeg" alt="Fire Fighting Robot">
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Smart Alcohol Detection & Engine Locking (Arduino)</h3>
+          <p>
+            A safety system to prevent drunk driving. Uses an <b>MQ-3 alcohol sensor</b> to detect alcohol in the driver’s breath.
+            If the alcohol level crosses the limit, the controller triggers a relay lock to disable engine ignition.
+            Designed as a compact PCB with sensor input, relay driver, voltage regulation, and controller circuit.
+          </p>
+          <div class="meta">
+            <span class="tag">Arduino</span>
+            <span class="tag">MQ-3 Sensor</span>
+            <span class="tag">Relay Driver</span>
+            <span class="tag">PCB Integration</span>
+          </div>
+          <div class="proj-img">
+            <img src="project-alcohol-circuit.jpeg" alt="Alcohol Detection Circuit">
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Smart Voting Machine with Biometric Authentication (Raspberry Pi)</h3>
+          <p>
+            A secure electronic voting system using biometric authentication.
+            A fingerprint module verifies the voter identity before enabling voting.
+            Designed to prevent duplication and fraud while improving speed and transparency in elections.
+          </p>
+          <div class="meta">
+            <span class="tag">Raspberry Pi</span>
+            <span class="tag">Fingerprint Sensor</span>
+            <span class="tag">Secure Interface</span>
+            <span class="tag">Embedded System</span>
+          </div>
+          <div class="proj-img">
+            <img src="project-voting-block.jpeg" alt="Voting Machine Block Diagram">
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>PCB Layout Work (Altium Designer)</h3>
+          <p>
+            I have designed PCB layouts in Altium for multiple embedded systems including IoT controller boards and
+            project-specific control PCBs. My focus is on clean routing, component placement, power regulation, and reliable signal flow.
+          </p>
+          <div class="meta">
+            <span class="tag">Altium Designer</span>
+            <span class="tag">2D Layout</span>
+            <span class="tag">3D PCB View</span>
+            <span class="tag">Power & Signal</span>
+          </div>
+          <div class="proj-img">
+            <img src="project-pcb-layout.jpg" alt="PCB Layout Screenshot">
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">Skills</h2>
+        <p class="section-note">Technical tools and areas I work with</p>
+      </div>
+
+      <div class="grid">
+        <div class="card skill-card">
+          <div class="skill-title"><strong>PCB Design</strong><span>Core</span></div>
+          <p>Altium PCB layout, routing, placement, PCB testing and validation.</p>
+        </div>
+
+        <div class="card skill-card">
+          <div class="skill-title"><strong>Embedded Systems</strong><span>Core</span></div>
+          <p>Arduino-based systems, Raspberry Pi projects, sensor interfacing, controller logic.</p>
+        </div>
+
+        <div class="card skill-card">
+          <div class="skill-title"><strong>IoT & Prototyping</strong><span>Hands-on</span></div>
+          <p>IoT applications, Tinkercad circuit connections, hardware debugging.</p>
+        </div>
+
+        <div class="card skill-card">
+          <div class="skill-title"><strong>Electronics</strong><span>Knowledge</span></div>
+          <p>Digital electronics (VLSI basics), power electronics, motor control.</p>
+        </div>
+
+        <div class="card skill-card">
+          <div class="skill-title"><strong>Industrial Wiring</strong><span>Practical</span></div>
+          <p>I/O configuration, wiring, and control panel design.</p>
+        </div>
+
+        <div class="card skill-card">
+          <div class="skill-title"><strong>UI/UX</strong><span>Extra</span></div>
+          <p>Figma graphics and basic UI design for project interfaces.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERNSHIPS -->
+  <section id="internships">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">Internships</h2>
+        <p class="section-note">Hands-on industry exposure</p>
+      </div>
+
+      <div class="timeline">
+        <div class="t-item">
+          <h4>Popular Systems — Internship (60 Days)</h4>
+          <p>
+            Worked on embedded systems, circuit design, IoT applications, and communication technologies.
+            Improved practical skills in electronics development, teamwork, and real-time problem solving.
+          </p>
+          <div class="small">Focus: Embedded Systems • Circuit Design • IoT</div>
+        </div>
+
+        <div class="t-item">
+          <h4>Roots Industries — Internship (60 Days)</h4>
+          <p>
+            Learned industrial automation and manufacturing workflow. Gained experience in sensor calibration,
+            control panel wiring, PLC operation, quality testing, and maintenance procedures.
+          </p>
+          <div class="small">Focus: Industrial Automation • Wiring • PLC Basics</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">Education</h2>
+        <p class="section-note">Academic background</p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>B.E — Electronics and Communication Engineering</h3>
+          <p>Bannari Amman Institute of Technology</p>
+          <div class="meta"><span class="tag">CGPA: 6.70</span></div>
+        </div>
+
+        <div class="card">
+          <h3>Diploma — Polytechnic</h3>
+          <p>Nanjiah Lingammal Polytechnic College</p>
+          <div class="meta"><span class="tag">90%</span></div>
+        </div>
+
+        <div class="card">
+          <h3>SSLC</h3>
+          <p>Mahajana Higher Secondary School</p>
+          <div class="meta"><span class="tag">68%</span></div>
+        </div>
+
+        <div class="card">
+          <h3>Languages</h3>
+          <p>Tamil • English</p>
+          <div class="meta">
+            <span class="tag">Communication</span>
+            <span class="tag">Teamwork</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p style="margin:0 0 10px;">
+        © <span id="year"></span> BOOPASH PANDI P — PCB Design Portfolio
+      </p>
+      <p style="margin:0; font-size:14px;">
+        Email: boopashpandi.ec22@bitsathy.ac.in • Phone: +91 8270693995
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
